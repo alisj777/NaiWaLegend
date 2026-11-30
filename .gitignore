@@ -14,3 +14,12 @@ android/local.properties
 *.jks
 *.keystore
 android/keystore.properties
+
+# 3D 原稿（Meshy 下载的原始模型、Blender 工程和自动备份）太大（单个最大两百多 MB，GitHub 上限 100MB），只留在本机；
+# 游戏用的是压缩后的 public/models/*.glb
+art/reference/**/*.glb
+art/reference/**/*.blend
+art/reference/**/*.blend1
+
+# macOS 自动生成的文件
+.DS_Store

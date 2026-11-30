@@ -74,7 +74,7 @@ export const STAGE1_IMAGES = {
   egg_bomb: 'assets/stage1/egg_bomb.png',
   thunder: 'assets/stage1/thunder.png',
   triangle: 'assets/stage1/triangle.png',
-  // 第三章：成年奶蛙 / 奶粉四视图（普通 a、阴暗 da / d）、踢腿、奶狗、奶鼠、奶屎、金币、眩晕、地洞、成就图
+  // 第三章：成年奶蛙 / 奶粉四视图（普通 a、阴暗 da / d）、踢腿、奶狗、奶鼠、奶啾、金币、眩晕、地洞、成就图
   afrog_down: 'assets/stage3/afrog_down.png',
   afrog_up: 'assets/stage3/afrog_up.png',
   afrog_left: 'assets/stage3/afrog_left.png',
@@ -115,6 +115,10 @@ export const STAGE1_IMAGES = {
   needle: 'assets/stage4/needle.png',
   duel_arena: 'assets/stage4/duel_arena.jpg',
   card_mole_x3: 'assets/stage4/card_mole_x3.jpg',
+  // 第四章结局卡牌（3D 版结局和成就页都用）
+  card_rebirth_again: 'assets/stage4/card_rebirth_again.jpg', // 再次重生
+  card_glorious_loss: 'assets/stage4/card_glorious_loss.jpg', // 虽败犹荣
+  card_evil_shota: 'assets/stage4/card_evil_shota.jpg', // 邪恶正太
   claw_open: 'assets/stage1/claw_open.png', // 抓手（张开）：伸出去时
   claw_closed: 'assets/stage1/claw_closed.png', // 抓手（合上）：抓着蛋收回时
   egg_down: 'assets/stage1/egg_down.png',
@@ -134,6 +138,7 @@ export const BGM = {
   doom: 'audio/bgm_doom.mp3', // 末世来临：序章末世、寒冬
   rebirth: 'audio/bgm_rebirth.mp3', // 重生：序章重生、系统登场
   chapter1: 'audio/bgm_chapter1.mp3', // 第一关狂风夜
+  chapter3: 'audio/bgm_chapter3.mp3', // 第三章分化（scary halloween）
   sigma: 'audio/bgm_sigma.mp3', // 第四章 sigma 对决
 };
 

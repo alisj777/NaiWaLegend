@@ -8,7 +8,7 @@ import { fullBg } from './layout';
 
 const A = STAGE3_TEXT.achievements;
 
-export type AchievementId = 'sigma' | 'selfTorment' | 'superMole' | 'cantHold' | 'breaker' | 'saveVillage' | 'goodTwist' | 'superMoleX3';
+export type AchievementId = 'sigma' | 'selfTorment' | 'superMole' | 'cantHold' | 'breaker' | 'saveVillage' | 'goodTwist' | 'superMoleX3' | 'rebirthAgain' | 'evilShota' | 'gloriousLoss';
 
 /**
  * 成就列表（成就页按这个顺序排）：
@@ -24,6 +24,10 @@ export const ACHIEVEMENTS: { id: AchievementId; key: string; card: boolean; bann
   { id: 'saveVillage', key: storyKey('end_celebrate'), card: false, wide: true },
   { id: 'goodTwist', key: storyKey('end_jiejie'), card: false, wide: true },
   { id: 'superMoleX3', key: stage1Key('card_mole_x3'), card: true, banner: 0.945 },
+  // 第四章结局卡牌（方形插图，字已经画在图上，所以不加金框横幅）
+  { id: 'rebirthAgain', key: stage1Key('card_rebirth_again'), card: false },
+  { id: 'gloriousLoss', key: stage1Key('card_glorious_loss'), card: false },
+  { id: 'evilShota', key: stage1Key('card_evil_shota'), card: false },
 ];
 
 /** 成就图在成就页小图标里用的贴图（结局插图没到时用西格玛 / 阴暗奶蛙代替） */

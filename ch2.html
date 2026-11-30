@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>第二章 · 天雷已废废</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2f52; font-family: -apple-system, "PingFang SC", sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+      #app { position: fixed; inset: 0; }
+      .hint { position: fixed; bottom: 10px; font-size: 12px; opacity: 0.8; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; text-shadow: 0 1px 3px #0008; white-space: nowrap; }
+      #loading { top: 50%; bottom: auto; font-size: 18px; }
+      #stick { position: fixed; left: 40px; bottom: 40px; pointer-events: none; width: 130px; height: 130px; border-radius: 50%; background: #ffffff22; border: 3px solid #ffffff77; touch-action: none; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+      #knob { position: absolute; left: 34px; top: 34px; width: 56px; height: 56px; border-radius: 50%; background: #ffffffaa; border: 2px solid #ffffffcc; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading" class="hint">第二章加载中…</div>
+    <div class="hint">左半屏按住拖动走路 · 右半屏滑动转视角 · 电脑：WASD 走、Q/E 或右半屏拖动转视角、按住 J 或空格 = 抓、K = 投、R = 拉、按住 Shift = 跑</div>
+    <div id="stick"><div id="knob"></div></div>
+    <script type="module" src="/src/three/ch2.ts"></script>
+  </body>
+</html>

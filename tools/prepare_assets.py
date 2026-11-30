@@ -148,12 +148,17 @@ AUDIO_JOBS = [
     ("intro 末世来临.mp3", "bgm_doom.mp3", "96k"),
     ("intro：重生.mp3", "bgm_rebirth.mp3", "96k"),
     ("chapter1.mp3", "bgm_chapter1.mp3", "96k"),
+    ("chapter3.mp3", "bgm_chapter3.mp3", "96k"),  # 原文件 nastelbom-scary-halloween-617002.mp3
     ("多人大笑.mp3", "sfx_laugh_group.mp3", "128k"),
     ("反派大笑（多人）.mp3", "sfx_jiejie.mp3", "128k"),
     ("chapter4：sigma对决.mp3", "bgm_sigma.mp3", "96k"),
     ("chapter4 奶家军胜利结算.mp3", "jingle_good_win.mp3", "128k"),
     ("串子第一次结算.mp3", "jingle_mole1.mp3", "128k"),
     ("串子第二次结算.mp3", "jingle_mole2.mp3", "128k"),
+    # 第四章 3D 版：决斗背景音乐、决斗胜利（不是大结局的音乐）
+    ("chapter3/chapter4 背景音乐.mp3", "bgm_ch4_duel.mp3", "96k"),
+    ("chapter3/chapter4 胜利音乐.mp3", "jingle_ch4_win.mp3", "128k"),
+    ("chapter3/结局卡牌配乐（不小心输了）.mp3", "jingle_ending_card.mp3", "128k"),  # 再次重生 / 虽败犹荣 / 邪恶正太 三张结局卡
 ]
 
 

@@ -38,6 +38,15 @@ export class Duel {
   private aiDodgeTo = 0;
   /** 肚脐移动速度（电脑奶家军预判用） */
   private navelV = 0;
+  /** 电脑奶家军被挑衅激怒：下一针来得快、手抖得厉害（误差乘 1 + angry） */
+  private angry = 0;
+
+  /** 暗派挑衅（3D 版的「挑衅」键）：电脑奶家军 0.3 秒后就射下一针（不早于冷却），但更不准 */
+  provoke() {
+    if (this.player !== 'dark') return;
+    this.angry = Math.min(2, this.angry + C.ai.provokeError);
+    this.aiFireAt = Math.min(this.aiFireAt, this.t + 0.3);
+  }
 
   /** player：你在哪边（另一边是电脑） */
   constructor(readonly player: Side) {}
@@ -110,10 +119,11 @@ export class Duel {
   /** 电脑奶家军：隔一会儿射一针，按你扭的速度预判针到的时候肚脐在哪（有一部分不预判），带误差 */
   private aiShoot() {
     if (this.t < this.aiFireAt || !this.canFire()) return;
-    const err = () => (Math.random() * 2 - 1) * C.ai.aimError;
+    const err = () => (Math.random() * 2 - 1) * C.ai.aimError * (1 + this.angry);
     const lead = Math.random() < C.ai.leadChance ? this.navelV * C.needleFlight : 0;
     const x = Math.max(-C.twist.max, Math.min(C.twist.max, this.navelX() + lead));
     this.fire(x + err(), err());
+    this.angry = 0;
     this.aiFireAt = this.t + C.fireCooldown + Math.random() * C.ai.fireJitter;
   }
 }

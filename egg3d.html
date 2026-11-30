@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>奶蛋 3D 动作</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f3f0ea; font-family: -apple-system, "PingFang SC", sans-serif; }
+      #app { position: fixed; inset: 0; }
+      .hint { position: fixed; top: 14px; left: 16px; color: #8a6a40; font-size: 14px; }
+      #loading { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 18px; }
+      .bar { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; }
+      .bar button { border: 0; border-radius: 999px; padding: 10px 20px; font-size: 15px; background: #c0601a; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading" class="hint">奶蛋加载中…</div>
+    <div class="hint">拖动旋转 · 滚轮缩放</div>
+    <div class="bar">
+      <button data-mode="idle">待机</button>
+      <button data-mode="hop">弹跳</button>
+      <button data-mode="walk">走动</button>
+    </div>
+    <script type="module" src="/src/three/eggViewer.ts"></script>
+  </body>
+</html>

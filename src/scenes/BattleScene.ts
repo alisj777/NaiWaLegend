@@ -239,7 +239,7 @@ export class BattleScene extends Phaser.Scene {
       }
     }
 
-    // 奶屎
+    // 奶啾
     const poops = new Set(w.poops.filter((p) => p.alive));
     for (const p of poops) {
       if (this.poopViews.has(p)) continue;
@@ -426,7 +426,7 @@ export class BattleScene extends Phaser.Scene {
     }
 
     this.poopText = label(this, 820, 518, '', 13, '#e8dcc0');
-    this.shop.eat = new Button(this, 820, 538, 100, 50, `吃 Lv3 奶屎\n+${B.poop.eatHeal} 血`, () => w.eatPoop(p), 0x6b4a2b);
+    this.shop.eat = new Button(this, 820, 538, 100, 50, `吃 Lv3 奶啾\n+${B.poop.eatHeal} 血`, () => w.eatPoop(p), 0x6b4a2b);
     this.shop.fort = new Button(this, 926, 538, 100, 50, '堆成堡垒', () => w.buildFortress(p), 0x6b4a2b);
 
     const E = B.economy;
@@ -490,7 +490,7 @@ export class BattleScene extends Phaser.Scene {
       if (c) b.setLabel(w.cardName(c)).setColor(CARD_COLORS[c]);
     });
 
-    this.poopText.setText(`奶屎背包  Lv1×${p.poops[0]}  Lv2×${p.poops[1]}  Lv3×${p.poops[2]}`);
+    this.poopText.setText(`奶啾背包  Lv1×${p.poops[0]}  Lv2×${p.poops[1]}  Lv3×${p.poops[2]}`);
     this.shop.eat.setEnabled(p.poops[2] > 0);
     this.shop.fort.setEnabled(p.poops[2] > 0);
     const E = B.economy;

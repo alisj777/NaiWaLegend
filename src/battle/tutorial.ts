@@ -42,7 +42,7 @@ export class Tutorial {
     const lockCards = (lv: number) =>
       (Object.entries(B.unlock.cards) as [string, number][])
         .filter(([, l]) => l === lv)
-        .map(([c]) => (c === 'poop' ? '奶屎' : names[c as keyof typeof names]))
+        .map(([c]) => (c === 'poop' ? '奶啾' : names[c as keyof typeof names]))
         .join('、');
 
     this.steps = [
@@ -57,8 +57,8 @@ export class Tutorial {
         arrow: () => this.moveTarget,
       },
       {
-        title: '第 2 步 · 捡奶屎',
-        text: '地上出现了一坨奶屎。点击它，走到旁边就能捡起来。\n3 个同级奶屎会合成更高一级，Lv3 奶屎可以吃掉回血，或者堆成堡垒挡天雷。',
+        title: '第 2 步 · 捡奶啾',
+        text: '地上出现了一坨奶啾。点击它，走到旁边就能捡起来。\n3 个同级奶啾会合成更高一级，Lv3 奶啾可以吃掉回血，或者堆成堡垒挡天雷。',
         wait: 'collect',
         enter: () => {
           const h = scene.playerHero;

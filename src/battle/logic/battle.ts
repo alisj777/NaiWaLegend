@@ -57,7 +57,7 @@ export class Unit {
   speed = 80;
   radius = 18;
   dance: { cx: number; cy: number; angle: number; until: number } | null = null;
-  /** 奶狗吃屎冷却、奶鸡产蛋计时、混沌奶蛋动画等通用计时器 */
+  /** 奶狗吃奶啾冷却、奶鸡产蛋计时、混沌奶蛋动画等通用计时器 */
   timer = 0;
   friendIndex = -1;
 
@@ -145,7 +145,7 @@ export interface Side {
   hero: Hero;
   coins: number;
   hand: CardId[];
-  /** 奶屎背包：下标 0/1/2 对应 1/2/3 级 */
+  /** 奶啾背包：下标 0/1/2 对应 1/2/3 级 */
   poops: number[];
   bottle: number;
   needleMisses: number;
@@ -278,7 +278,7 @@ export class BattleWorld {
   }
 
   cardName(c: CardId) {
-    return c === 'poop' ? '奶屎' : this.skin.units[c];
+    return c === 'poop' ? '奶啾' : this.skin.units[c];
   }
 
   who(s: Side) {
@@ -561,7 +561,7 @@ export class BattleWorld {
     const fort = this.units.find((u) => u.alive && u.kind === 'fortress' && u.dist(th) <= B.thunder.radius);
     if (fort) {
       fort.destroy();
-      this.toast('奶屎堡垒挡住了天雷！');
+      this.toast('奶啾堡垒挡住了天雷！');
       return;
     }
     for (const u of this.allUnits) {
@@ -676,7 +676,7 @@ export class BattleWorld {
       const victim = pick(pool);
       this.events.push({ type: 'spray', from: { x: dog.x, y: dog.y }, to: { x: victim.x, y: victim.y } });
       this.pollute(victim.owner);
-      this.toast(`奶狗吃了暗派的屎，腹泻喷中了 ${victim.name}！`);
+      this.toast(`奶狗吃了暗派的奶啾，肚子咕噜噜喷中了 ${victim.name}！`);
     }
   }
 
@@ -799,7 +799,7 @@ export class BattleWorld {
 
   // ───────────────────────── 双方共用的操作（玩家按钮和 AI 都调这些） ─────────────────────────
 
-  /** 点击场地：去捡奶屎，或者走过去 */
+  /** 点击场地：去捡奶啾，或者走过去 */
   moveTo(s: Side, x: number, y: number): MoveResult {
     if (this.t < s.frozenUntil) {
       this.float(s.hero.x, s.hero.y - 40, '被冰冻了！', '#9ee7ff');
@@ -835,7 +835,7 @@ export class BattleWorld {
         const d = this.spawnUnit('dog', s.id, x, y, names.dog);
         d.speed = B.dog.speed;
         d.timer = 2;
-        this.spawnPoop(x + 30, y + 10, 1, s.id); // 出场自带 1 个奶屎
+        this.spawnPoop(x + 30, y + 10, 1, s.id); // 出场自带 1 个奶啾
         break;
       }
       case 'mouse':
@@ -889,7 +889,7 @@ export class BattleWorld {
       effect = `冰冻对方 ${o.freeze} 秒`;
     } else if (o.poops) {
       for (let i = 0; i < o.poops; i++) this.spawnPoop(s.hero.x + rand(-80, 80), s.hero.y + rand(-80, 80), 1, s.id);
-      effect = `生产 ${o.poops} 个奶屎`;
+      effect = `生产 ${o.poops} 个奶啾`;
     }
     this.toast(`${this.who(s)}的奶茶：${o.label} → ${effect}`);
   }
@@ -961,12 +961,12 @@ export class BattleWorld {
     this.pickup[s.id] = null;
     s.poops[p.level - 1]++;
     if (s.id === 'player') this.events.push({ type: 'tut', name: 'collect' });
-    this.float(p.x, p.y - 20, `捡到 Lv${p.level} 奶屎`, '#e8dcc0');
+    this.float(p.x, p.y - 20, `捡到 Lv${p.level} 奶啾`, '#e8dcc0');
     for (let lv = 0; lv < B.poop.maxLevel - 1; lv++) {
       while (s.poops[lv] >= B.poop.mergeCount) {
         s.poops[lv] -= B.poop.mergeCount;
         s.poops[lv + 1]++;
-        this.log(`${this.who(s)}的奶屎合成了 Lv${lv + 2}`);
+        this.log(`${this.who(s)}的奶啾合成了 Lv${lv + 2}`);
       }
     }
   }
@@ -982,7 +982,7 @@ export class BattleWorld {
     s.poops[2]--;
     const dir = s.id === 'player' ? 1 : -1;
     this.spawnUnit('fortress', s.id, s.hero.x + dir * 60, s.hero.y, this.skin.units.fortress);
-    this.log(`${this.who(s)}堆起了奶屎堡垒（可挡 1 次攻击或天雷）`);
+    this.log(`${this.who(s)}堆起了奶啾堡垒（可挡 1 次攻击或天雷）`);
   }
 
   setFriendMode(s: Side, i: number, mode: 'protect' | 'fight' | 'sold') {

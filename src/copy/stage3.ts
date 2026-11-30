@@ -11,9 +11,9 @@ export const STAGE3_TEXT = {
   roles: {
     frog: { name: '奶蛙', cls: '攻击', desc: `一只脚走路，一只脚踢人：${C.roles.frog.kick.range} 格内都踢得到，伤害 ${C.roles.frog.kick.damage}（暗派 ${C.roles.frog.kick.darkDamage}），把对方踢退 ${C.roles.frog.kick.push} 格` },
     chicken: { name: '奶鸡', cls: '奶', desc: '下蛋孵出奶仆，跟着奶蛙叫主人，给主人补血。暗派的奶鸡下的是炸弹蛋' },
-    dog: { name: '奶狗', cls: '奶', desc: `拉奶屎、吃奶屎回血；${C.roles.dog.poopPerGold} 个奶屎换 1 个金币，谁捡到算谁的` },
+    dog: { name: '奶狗', cls: '奶', desc: `拉奶啾、吃奶啾回血；${C.roles.dog.poopPerGold} 个奶啾换 1 个金币，谁捡到算谁的` },
     powder: { name: '奶粉', cls: '辅助', desc: `迷惑：贴身让身边的对方眩晕 ${C.roles.powder.stun.duration} 秒，不能动也不能放技能` },
-    mouse: { name: '奶鼠', cls: '攻击', desc: '跑得快，能从墙下钻进庇护所，偷蛋、偷奶屎、偷金币，还能啃砖' },
+    mouse: { name: '奶鼠', cls: '攻击', desc: '跑得快，能从墙下钻进庇护所，偷蛋、偷奶啾、偷金币，还能啃砖' },
   },
 
   teams: { good: '奶家队', dark: '暗派' },
@@ -30,7 +30,7 @@ export const STAGE3_TEXT = {
     chicken: '下蛋',
     /** 暗派的奶鸡 */
     bomb: '下炸弹',
-    dog: '拉屎',
+    dog: '拉奶啾',
     powder: '迷惑',
     mouse: '偷',
     gnawing: '啃砖中…',
@@ -55,7 +55,7 @@ export const STAGE3_TEXT = {
       {
         title: '天雷 · 黑化',
         icons: ['thunder'],
-        text: `天雷还在落，每 ${C.thunder.interval} 秒一波！奶家队的人被劈中 ${C.hitsToTurn} 次就会黑化，加入暗派；\n全队累计被劈 ${C.teamHitsToTurn} 次，你也会黑化。躲进闭合的庇护所就劈不到。\n奶屎没有阵营，谁捡到都能换金币。`,
+        text: `天雷还在落，每 ${C.thunder.interval} 秒一波！奶家队的人被劈中 ${C.hitsToTurn} 次就会黑化，加入暗派；\n全队累计被劈 ${C.teamHitsToTurn} 次，你也会黑化。躲进闭合的庇护所就劈不到。\n奶啾没有阵营，谁捡到都能换金币。`,
       },
       {
         title: '隐藏彩蛋',
@@ -67,13 +67,13 @@ export const STAGE3_TEXT = {
   hud: {
     board: '金币',
     timeLeft: (s: number) => `剩余 ${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`,
-    teamRow: (team: string, gold: number, up: number, all: number, poop: number) => `${team}　金币 ${gold}\n   站着 ${up}/${all} · 奶屎 ${poop}/${C.roles.dog.poopPerGold}`,
+    teamRow: (team: string, gold: number, up: number, all: number, poop: number) => `${team}　金币 ${gold}\n   站着 ${up}/${all} · 奶啾 ${poop}/${C.roles.dog.poopPerGold}`,
     me: (role: string, team: string) => `${team} · ${role}`,
     down: (sec: number) => `倒下中，${sec} 秒后复活`,
     hp: (n: number, max: number) => `血量 ${n}/${max}`,
     gold: (good: number, dark: number) => `金币 奶家队 ${good} : ${dark} 暗派`,
     hits: (n: number, team: number) => `天雷 你 ${n}/${C.hitsToTurn} · 全队 ${team}/${C.teamHitsToTurn}`,
-    poop: (n: number) => `奶屎 ${n}/${C.roles.dog.poopPerGold}`,
+    poop: (n: number) => `奶啾 ${n}/${C.roles.dog.poopPerGold}`,
     stunned: '眩晕中',
     thunderIn: (sec: number) => `天雷 ${sec} 秒后落下`,
     thunderNow: '天雷来了！',
@@ -86,7 +86,7 @@ export const STAGE3_TEXT = {
     inherited: (n: number) => `第二关救下的 ${n} 颗奶蛋跟来了，成了你们的奶仆`,
     cooling: '技能还在冷却',
     occupied: '这一格已经有东西了，换个地方',
-    tooManyPoops: '场上的奶屎太多了，先捡一捡',
+    tooManyPoops: '场上的奶啾太多了，先捡一捡',
     noTarget: '附近没有敌人',
     nothingToSteal: '贴近敌人、敌人的奶仆才能偷，贴着对面的砖可以啃',
     noGold: '对面已经没有金币可偷了',
@@ -97,7 +97,7 @@ export const STAGE3_TEXT = {
     stoleServant: (name: string) => `${name}偷走了一只奶仆！`,
     stoleGold: (name: string) => `${name}偷走了 1 个金币！`,
     servantInfected: '一只奶仆离主人太远被攻击，感染了！快躲开',
-    goldFromPoop: (name: string) => `${name}凑齐奶屎，换到 1 个金币`,
+    goldFromPoop: (name: string) => `${name}凑齐奶啾，换到 1 个金币`,
     youDown: (sec: number) => `你倒下了，${sec} 秒后在自家复活`,
     down: (name: string) => `${name}倒下了`,
     youRespawn: '你复活了！',
@@ -129,6 +129,9 @@ export const STAGE3_TEXT = {
     saveVillage: { name: '拯救奶家村', desc: '终极决斗中奶家军获胜', share: '我拯救了奶家村！' },
     goodTwist: { name: '很会扭啊', desc: '终极决斗中暗派获胜', share: '' },
     superMoleX3: { name: '超级串子', desc: '终极决斗里继续当串子，让奶家军获胜', share: '我是奶家村的超级串子，串子长了三倍！' },
+    rebirthAgain: { name: '再次重生', desc: '终极决斗中你是奶家军，却输给了暗派', share: '我会……找到那个时间点！' },
+    evilShota: { name: '邪恶正太', desc: '终极决斗里继续当串子，却没串成，暗派获胜', share: '我是奶家村的邪恶正太！' },
+    gloriousLoss: { name: '虽败犹荣', desc: '终极决斗中你是暗派，输给了奶家军', share: '大笑派对！我没有被邀请……' },
     unlocked: '解锁成就',
     /** 超能串子就是隐藏彩蛋 */
     hiddenEgg: '恭喜你解锁隐藏彩蛋！',

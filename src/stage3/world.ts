@@ -113,7 +113,7 @@ export interface Bomb {
   by: number;
 }
 
-/** 奶屎：没有阵营，谁捡到算谁的（拉屎的奶狗自己不能捡，只能在掉血时吃掉回血） */
+/** 奶啾：没有阵营，谁捡到算谁的（拉奶啾的奶狗自己不能捡，只能在掉血时吃掉回血） */
 export interface Poop {
   id: number;
   x: number;
@@ -173,7 +173,7 @@ export class Stage3World extends World {
   /** 庇护所里的奶蛋喝奶：画面层接到库存上（喝掉一瓶），规则层不碰存档 */
   drink: () => 'milk' | 'tea' | null = () => null;
   nextWave: number = C.thunder.firstAt;
-  /** 每队攒的奶屎（满 poopPerGold 个换 1 金币） */
+  /** 每队攒的奶啾（满 poopPerGold 个换 1 金币） */
   poopCount: Record<Team, number> = { good: 0, dark: 0 };
   private seq = 0;
 
@@ -492,7 +492,7 @@ export class Stage3World extends World {
     return true;
   }
 
-  /** 奶狗拉奶屎：拉在自己脚下 */
+  /** 奶狗拉奶啾：拉在自己脚下 */
   private poop(a: Actor) {
     const f = this.f(a);
     const R = C.roles.dog;
@@ -674,7 +674,7 @@ export class Stage3World extends World {
     this.checkOutcome();
   }
 
-  // ───────── 奶仆、炸弹、奶屎 ─────────
+  // ───────── 奶仆、炸弹、奶啾 ─────────
 
   /** 某队离 (x, y) 最近、还站着的奶蛙（奶仆的主人） */
   masterOf(team: Team, x: number, y: number) {
@@ -814,7 +814,7 @@ export class Stage3World extends World {
     }
   }
 
-  /** 走到奶屎上就捡起来：拉的那只奶狗自己不能捡；奶狗掉血时踩到奶屎会吃掉回血 */
+  /** 走到奶啾上就捡起来：拉的那只奶狗自己不能捡；奶狗掉血时踩到奶啾会吃掉回血 */
   private pickupPoops() {
     const R = C.roles.dog;
     for (const a of this.standing()) {

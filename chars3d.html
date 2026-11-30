@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>角色动作预览</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f3f0ea; font-family: -apple-system, "PingFang SC", sans-serif; }
+      #app { position: fixed; inset: 0; }
+      #chars { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+      #chars a { padding: 6px 14px; border-radius: 999px; background: #fff8; color: #8a6a40; text-decoration: none; font-size: 14px; }
+      #chars a.on { background: #c0601a; color: #fff; }
+      #loading { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #8a6a40; font-size: 18px; }
+      #bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; width: min(96vw, 760px); }
+      #bar button { white-space: nowrap; border: 0; border-radius: 999px; padding: 10px 20px; font-size: 15px; background: #c0601a; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="chars"></div>
+    <div id="loading">加载中…</div>
+    <div id="bar"></div>
+    <script type="module" src="/src/three/charViewer.ts"></script>
+  </body>
+</html>

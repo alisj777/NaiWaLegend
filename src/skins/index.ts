@@ -40,7 +40,7 @@ const naiwa: Skin = {
     powder: '奶粉',
     chicken: '奶鸡',
     chaos: '混沌奶蛋',
-    fortress: '奶屎堡垒',
+    fortress: '奶啾堡垒',
   },
   friends: ['奶猫', '奶兔', '奶鱼'],
   colors: {

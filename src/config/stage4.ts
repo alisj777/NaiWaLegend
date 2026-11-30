@@ -31,7 +31,8 @@ export const STAGE4 = {
   /**
    * 电脑：
    *   aimError 奶家军瞄准的误差（单位同上）、fireJitter 两针之间多等的随机时间、leadChance 按你扭的速度预判的概率；
-   *   dodgeReact 暗派看到针飞来后多久开始扭、dodgeChance 扭的概率；swayEvery 平时多久换一次扭的方向 【补充】
+   *   dodgeReact 暗派看到针飞来后多久开始扭、dodgeChance 扭的概率；swayEvery 平时多久换一次扭的方向；
+   *   provokeError 暗派按一次「挑衅」，电脑下一针的误差多乘多少（3D 版）【补充】
    */
-  ai: { aimError: 0.4, fireJitter: 0.8, leadChance: 0.7, dodgeReact: 0.2, dodgeChance: 0.45, swayEvery: 1.4 },
+  ai: { aimError: 0.6, fireJitter: 0.8, leadChance: 0.55, dodgeReact: 0.2, dodgeChance: 0.45, swayEvery: 1.4, provokeError: 0.9 },
 } as const;

@@ -90,7 +90,7 @@ export const STORY_END_GOOD = {
   panels: [
     { id: 'end_reward', title: '系统', text: '拯救奶家村！\n系统奖励到账！' },
     { id: 'end_celebrate', title: '拯救奶家村', text: '奶家村恢复了往日的风光，众宾欢也。' },
-    { id: 'end_eyes', title: '……', text: '但是在欢笑声中，\n你总感觉有一双眼睛，在暗处盯着你……' },
+    { id: 'end_eyes', title: '', text: '但是在欢笑声中，\n你总感觉有一双眼睛，在暗处盯着你……' },
   ],
 } as const;
 
@@ -101,6 +101,26 @@ export const STORY_END_DARK = {
     { id: 'end_occupied', title: '奶家村沦陷', text: '整个村子被占领了……' },
     { id: 'end_jiejie', title: '很会扭啊', text: '众宾桀桀桀——' },
   ],
+} as const;
+
+/**
+ * 第四章新增结局（3D 版 ch4.ts 播放；插图 / 卡牌用户之后提供，没到之前先用已有的插图）
+ * 再次重生：第三章奶家队赢 → 第四章你是奶家军，却输给了暗派
+ * 虽败犹荣：第三章暗派赢 → 第四章你是暗派，输给了奶家军
+ * 邪恶正太：第三章超能串子 → 第四章继续当串子，暗派却赢了
+ */
+export const STORY_END_REBIRTH = {
+  finish: '返回菜单',
+  panels: [{ id: 'end_rebirth', title: '再次重生', text: '我会……\n找到那个时间点！' }],
+} as const;
+export const STORY_END_PARTY = {
+  finish: '返回菜单',
+  panels: [{ id: 'end_party', title: '虽败犹荣', text: '大笑派对！\n你没有被邀请' }],
+} as const;
+/** 串子没串成（继续当串子，暗派却赢了）：村子被占领 → 桀桀桀 → 邪恶正太卡牌 */
+export const STORY_END_MOLE_FAIL = {
+  finish: '返回菜单',
+  panels: [...STORY_END_DARK.panels, { id: 'end_evil_shota', title: '邪恶正太', text: '串子……躲得太好了' }],
 } as const;
 
 export type StoryPanelId =

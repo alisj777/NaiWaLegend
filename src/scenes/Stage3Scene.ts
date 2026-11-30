@@ -32,7 +32,7 @@ export interface Stage3Data {
 export class Stage3Scene extends Stage1Scene {
   private w3!: Stage3World;
   private data3: Stage3Data = {};
-  /** 奶仆、炸弹蛋、奶屎的图片，按编号复用；眩晕星星按角色编号 */
+  /** 奶仆、炸弹蛋、奶啾的图片，按编号复用；眩晕星星按角色编号 */
   private propImgs = new Map<string, Phaser.GameObjects.Image>();
   /** 点选中的奶仆（再点庇护所空格放进去） */
   private picked: Servant | null = null;
@@ -284,7 +284,7 @@ export class Stage3Scene extends Stage1Scene {
     return img.setVisible(true);
   }
 
-  /** 奶仆、炸弹蛋、奶屎、眩晕星星 */
+  /** 奶仆、炸弹蛋、奶啾、眩晕星星 */
   private renderProps() {
     const w = this.w3;
     const used = new Set<string>();
@@ -446,7 +446,7 @@ export class Stage3Scene extends Stage1Scene {
       else if (e.type === 'thunderHit') mine && this.toast(T3.youThunder(e.hits), '#fff27a');
       else if (e.type === 'heal' || e.type === 'eat') this.floatText(px(a.cx), py(a.cy) - T * 0.9, '+1', '#7dff9a');
       else if (e.type === 'collect') {
-        this.floatText(px(a.cx), py(a.cy) - T * 0.7, e.gold ? '+1 金币' : '奶屎 +1', e.gold ? '#ffd84a' : '#e8d29a');
+        this.floatText(px(a.cx), py(a.cy) - T * 0.7, e.gold ? '+1 金币' : '奶啾 +1', e.gold ? '#ffd84a' : '#e8d29a');
         if (e.gold) this.toast(T3.goldFromPoop(a.name), w.f(a).team === myTeam ? '#ffd84a' : '#dddddd');
       } else if (e.type === 'hurt') this.floatText(px(a.cx), py(a.cy) - T * 0.9, `-${e.dmg}`, '#ff6a5a');
       else if (e.type === 'kick' && e.hit && (a === this.me || e.id === this.me.id)) this.cameras.main.shake(80, 0.003);

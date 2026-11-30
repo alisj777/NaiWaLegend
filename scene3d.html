@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>奶蛙 3D 战斗原型</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3ee; font-family: -apple-system, "PingFang SC", sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+      #app { position: fixed; inset: 0; }
+      .hint { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; text-shadow: 0 1px 3px #0008; white-space: nowrap; }
+      #loading { top: 50%; bottom: auto; font-size: 18px; }
+      #hp { position: fixed; top: 16px; left: 16px; display: flex; align-items: center; gap: 10px; background: #3b2a6add; color: #fff; padding: 8px 14px; border-radius: 14px; font-weight: bold; }
+      #hpbar { width: 160px; height: 12px; background: #0005; border-radius: 6px; overflow: hidden; }
+      #hpfill { height: 100%; width: 100%; background: linear-gradient(#9dffb0, #4ccf6a); transition: width 0.15s; }
+      #coinbox { position: fixed; top: 16px; right: 16px; display: flex; align-items: center; gap: 8px; background: #3b2a6add; color: #ffd84a; padding: 8px 16px; border-radius: 14px; font-weight: 900; font-size: 22px; }
+      #coinbox i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3a0, #ffc93a 55%, #c08a10); box-shadow: 0 0 0 2px #8a5a00 inset; }
+      #coinbox.pop { animation: pop 0.25s; }
+      @keyframes pop { 50% { transform: scale(1.25); } }
+      #hurt { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px 30px #ff2a2aaa; opacity: 0; transition: opacity 0.2s; }
+      #stick { position: fixed; left: 40px; bottom: 40px; width: 130px; height: 130px; border-radius: 50%; background: #ffffff33; border: 3px solid #ffffff88; touch-action: none; }
+      #knob { position: absolute; left: 37px; top: 37px; width: 56px; height: 56px; border-radius: 50%; background: #fff8e8; box-shadow: 0 2px 8px #0004; pointer-events: none; }
+      #kick { position: fixed; right: 44px; bottom: 48px; width: 104px; height: 104px; border-radius: 50%; border: 4px solid #fff; background: radial-gradient(circle at 40% 35%, #ffb86a, #e0661a); color: #fff; font-size: 30px; font-weight: 900; text-shadow: 0 2px 0 #8a3a0a; box-shadow: 0 6px 0 #8a3a0a, 0 8px 16px #0004; touch-action: none; }
+      #kick:active { transform: translateY(4px); box-shadow: 0 2px 0 #8a3a0a; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hurt"></div>
+    <div id="hp">奶蛙 <div id="hpbar"><div id="hpfill"></div></div></div>
+    <div id="coinbox"><i></i><span id="coins">0</span></div>
+    <div id="loading" class="hint">场景生成中…</div>
+    <div class="hint">WASD / 方向键走路 · J 或空格踢 · 滚轮拉近拉远</div>
+    <div id="stick"><div id="knob"></div></div>
+    <button id="kick">踢</button>
+    <script type="module" src="/src/three/scene.ts"></script>
+  </body>
+</html>
