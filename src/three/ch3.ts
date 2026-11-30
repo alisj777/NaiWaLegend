@@ -85,31 +85,31 @@ const INTRO = [
   {
     title: '分化',
     text: `成年的你已经具备和阴暗战斗的能力！奶家队 5 人组成庇护基地，对抗暗派 3 人。\n奶蛙是队长，全队只有它能出手打人。\n${CH3.duration / 60} 分钟结束时，先比谁活下来的人多，再比金币和物资。倒下了就不能复活！\n（这一章藏着一个隐藏彩蛋……）`,
-    icons: [{ src: '/assets/stage3/afrog_down.png', label: '奶蛙（队长）' }, { src: '/assets/stage3/dafrog_down.png', label: '暗奶蛙' }],
+    icons: [{ src: 'assets/stage3/afrog_down.png', label: '奶蛙（队长）' }, { src: 'assets/stage3/dafrog_down.png', label: '暗奶蛙' }],
   },
   {
     title: '天雷 · 黑化',
     text: `天雷还在落：地上出现紫色预警框，快躲开。比赛进行到一半会「降温」下雪，之后暗奶蛙踢中会把人冻住。\n被劈中会掉血，奶家队的人被劈中 ${CH3.thunder.hitsToTurn} 次就会黑化，加入暗派！\n躲进自家基地（浅色木地板的院子）最安全，对方的人也进不来。`,
-    icons: [{ src: '/assets/stage1/thunder.png', label: '天雷' }],
+    icons: [{ src: 'assets/stage1/thunder.png', label: '天雷' }],
   },
   {
     title: '金库 · 商店 · 金矿',
     text: `加入庇护基地时，前两关攒的金币和物资上交 50% 进团队金库，剩下的是你自己的。\n抓到的蛋带回基地，可以私藏（自己的）也可以上交（团队的）。上交的奶瓶奶茶会在队员血量危急时先发，然后才拿去育儿室养替身奶蛙——替身能让倒下的队员原地复活！\n门口的小摊能买奶瓶、奶茶、升级（${CH3.upgrade.cost} 金币一级）、避雷针；天平桌能把私藏的蛋换成金币。\n捡到的金币进你自己的钱包：中场会冒出金矿，站在旁边就能挖金币；天上也会不时掉下金币；打倒敌人也有金币。队长奶蛙是重生者，能提前 ${CH3.frog.minePredict} 秒看到金矿会在哪里冒出来。`,
-    icons: [{ src: '/assets/stage3/coin.png', label: '金币' }, { src: '/assets/stage1/egg_down.png', label: '奶蛋' }],
+    icons: [{ src: 'assets/stage3/coin.png', label: '金币' }, { src: 'assets/stage1/egg_down.png', label: '奶蛋' }],
   },
   {
     title: '踢 · 体重',
     text: '按「踢」：跳起转一圈，落地后往前踢，踢中面前的敌人。\n被踢中、被炸到都会往后飞——越轻的角色飞得越远，奶粉最轻。\n放招时地上会出现金色的范围圈，敌人在圈里才打得到。',
-    icons: [{ src: '/assets/stage3/afrog_kick.png', label: '踢' }],
+    icons: [{ src: 'assets/stage3/afrog_kick.png', label: '踢' }],
   },
 ];
 void preload([...UI_IMAGES, ...INTRO.flatMap((p) => p.icons.map((i) => i.src))]);
-const bgm = playBgm('/' + BGM.chapter3);
+const bgm = playBgm(BGM.chapter3);
 
 const ROLES: Role3[] = ['frog', 'chicken', 'dog', 'powder', 'mouse'];
-const RIG_URLS = ROLES.flatMap((r) => [`/models/${r}.glb`, `/models/${r}_dark.glb`]);
+const RIG_URLS = ROLES.flatMap((r) => [`models/${r}.glb`, `models/${r}_dark.glb`]);
 const PROP_NAMES = ['chapter1_field', 'hills', 'base', 'stall', 'scale', 'nest', 'tree', 'rock', 'bridge', 'stream', 'gold_mine', 'egg', 'poop', 'froglet', 'gold_coin', 'mouse_hole', 'frog_laugh'];
-Promise.all([...RIG_URLS, ...PROP_NAMES.map((n) => `/models/${n}.glb`)].map(load)).then(async (all) => {
+Promise.all([...RIG_URLS, ...PROP_NAMES.map((n) => `models/${n}.glb`)].map(load)).then(async (all) => {
   document.getElementById('loading')?.remove();
   const rigs = {} as Rigs;
   ROLES.forEach((r, i) => (rigs[r] = { good: all[i * 2], dark: all[i * 2 + 1] }));
@@ -382,7 +382,7 @@ Promise.all([...RIG_URLS, ...PROP_NAMES.map((n) => `/models/${n}.glb`)].map(load
     rows.innerHTML = `奶家队 存活 ${r.alive.good} 人 · 金币 + 物资 ${r.worth.good}<br>暗派 存活 ${r.alive.dark} 人 · 金币 + 物资 ${r.worth.dark}`;
     const btns = document.createElement('div');
     btns.className = 't3-btns';
-    btns.append(woodButton('重新挑战', () => location.reload()), woodButton('返回菜单', () => (location.href = '/')));
+    btns.append(woodButton('重新挑战', () => location.reload()), woodButton('返回菜单', () => (location.href = './')));
     // 赢了：记下你在哪边（奶家队赢 → 第四章你是奶家军；你黑化到暗派、暗派赢 → 第四章你是暗派），解锁终极决斗
     // 超能串子（隐藏彩蛋）：你黑化到暗派，一下都没伤到奶家队，奶家队赢了 → 第四章继续当串子
     if (win || r.mole) {
@@ -394,9 +394,9 @@ Promise.all([...RIG_URLS, ...PROP_NAMES.map((n) => `/models/${n}.glb`)].map(load
     if (fresh.length) rows.innerHTML += '<br>' + fresh.map((id) => `<b style="color:#c0601a">解锁成就：${(STAGE3_TEXT.achievements[id as 'sigma'] as { name: string }).name}</b>`).join('<br>');
     if (r.mole) {
       // 隐藏彩蛋：专属结算曲 + 超能串子卡牌
-      playClip('/' + JINGLES.mole1, { vol: 0.9 });
+      playClip(JINGLES.mole1, { vol: 0.9 });
       const card = document.createElement('img');
-      card.src = '/assets/stage3/card_mole.jpg';
+      card.src = 'assets/stage3/card_mole.jpg';
       Object.assign(card.style, { height: 'min(220px, 32vh)', borderRadius: '10px', boxShadow: '0 4px 16px #0006' });
       sub.style.color = '#c0601a';
       sub.textContent = '恭喜你解锁隐藏彩蛋！你在暗派一下都没伤到奶家队，奶家队赢了';
@@ -526,11 +526,11 @@ Promise.all([...RIG_URLS, ...PROP_NAMES.map((n) => `/models/${n}.glb`)].map(load
 
 /** 选角色的卡片：图片、名字、小标签（强攻 / 辅助 / 经济 / 控制 / 偷袭）、一句话说明、大招时的语音（按顺序放，[名字, 第几秒]） */
 const CARDS: { role: Role3; img: string; name: string; tag: string; desc: string; voice: [string, number, number?][]; dur: number }[] = [
-  { role: 'frog', img: '/assets/stage3/afrog_down.png', name: '奶蛙', tag: '强攻', desc: '队长，唯一能出手打人的。重生者，能提前看到金矿。3 级大招：惊鸿一瞥 + 捧腹大笑', voice: [['frog_noisy', 0], ['frog_glance', 1.6], ['frog_laugh_big', 3.4, 2.8]], dur: 6.5 },
-  { role: 'chicken', img: '/assets/stage1/chicken.png', name: '奶鸡', tag: '辅助', desc: '下蛋：奶仆给奶蛙回血。抓蛋高手，3 级一次抓 4 个、下蛋快一倍', voice: [['chicken_lay', 0]], dur: 2.6 },
-  { role: 'dog', img: '/assets/stage3/dog.png', name: '奶狗', tag: '经济', desc: '跑得最快。拉奶啾挡路、围金矿，吃对面的奶啾；2 级狂冲、3 级猛犬暴冲', voice: [['dog_bite', 0]], dur: 2.8 },
-  { role: 'powder', img: '/assets/stage3/powder_down.png', name: '奶粉', tag: '控制', desc: '迷惑身边的对手；3 级还能 5 秒把队友血回满。最轻，最容易被炸飞', voice: [['powder_confuse', 0]], dur: 2.8 },
-  { role: 'mouse', img: '/assets/stage3/mouse.png', name: '奶鼠', tag: '偷袭', desc: '速度 1.5 倍，偷蛋；2 级一次偷 2 个，3 级打洞钻进对方基地偷金库', voice: [['mouse_steal', 0.4]], dur: 2.6 },
+  { role: 'frog', img: 'assets/stage3/afrog_down.png', name: '奶蛙', tag: '强攻', desc: '队长，唯一能出手打人的。重生者，能提前看到金矿。3 级大招：惊鸿一瞥 + 捧腹大笑', voice: [['frog_noisy', 0], ['frog_glance', 1.6], ['frog_laugh_big', 3.4, 2.8]], dur: 6.5 },
+  { role: 'chicken', img: 'assets/stage1/chicken.png', name: '奶鸡', tag: '辅助', desc: '下蛋：奶仆给奶蛙回血。抓蛋高手，3 级一次抓 4 个、下蛋快一倍', voice: [['chicken_lay', 0]], dur: 2.6 },
+  { role: 'dog', img: 'assets/stage3/dog.png', name: '奶狗', tag: '经济', desc: '跑得最快。拉奶啾挡路、围金矿，吃对面的奶啾；2 级狂冲、3 级猛犬暴冲', voice: [['dog_bite', 0]], dur: 2.8 },
+  { role: 'powder', img: 'assets/stage3/powder_down.png', name: '奶粉', tag: '控制', desc: '迷惑身边的对手；3 级还能 5 秒把队友血回满。最轻，最容易被炸飞', voice: [['powder_confuse', 0]], dur: 2.8 },
+  { role: 'mouse', img: 'assets/stage3/mouse.png', name: '奶鼠', tag: '偷袭', desc: '速度 1.5 倍，偷蛋；2 级一次偷 2 个，3 级打洞钻进对方基地偷金库', voice: [['mouse_steal', 0.4]], dur: 2.6 },
 ];
 const TAG_COLOR: Record<string, string> = { 强攻: '#d9534f', 辅助: '#5cb85c', 经济: '#e0a020', 控制: '#9b6bd6', 偷袭: '#4a8fd6' };
 
@@ -697,7 +697,7 @@ const vplaying: AudioBufferSourceNode[] = [];
 function voiceBuf(name: string) {
   vctx ??= new AudioContext();
   const ctx = vctx;
-  const url = `/audio/voice/${name}.mp3`;
+  const url = `audio/voice/${name}.mp3`;
   if (!vcache.has(url))
     vcache.set(
       url,

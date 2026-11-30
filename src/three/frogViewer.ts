@@ -43,7 +43,7 @@ const resize = () => {
 addEventListener('resize', resize);
 resize();
 
-new GLTFLoader().load('/models/froglet.glb', (gltf) => {
+new GLTFLoader().load('models/froglet.glb', (gltf) => {
   document.getElementById('loading')?.remove();
   const root = gltf.scene;
   root.traverse((o) => {

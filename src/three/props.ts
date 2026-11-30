@@ -15,7 +15,7 @@ const SETS: Record<string, [string, string][]> = {
 };
 const LIST = SETS[q.get('set') ?? 'ch1'] ?? SETS.ch1;
 const NAMES = LIST.map((x) => x[0]);
-const base = q.get('src') ? '/art/reference/chapter1/' : '/models/';
+const base = q.get('src') ? '/art/reference/chapter1/' : 'models/';
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;

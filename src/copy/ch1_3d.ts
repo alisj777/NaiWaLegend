@@ -5,7 +5,7 @@ import { STAGE1_TEXT } from './stage1';
  * 第一关 3D 版的文案（和 2D 版共用标题、名字、物品名、提示语，操作说明换成 3D 的"叼 / 放 / 啄"）。改字只改这里。
  * icons 里的图片用 2D 版同一套素材（public/assets/stage1/）。
  */
-const IMG = (n: string) => `/assets/stage1/${n}.png`;
+const IMG = (n: string) => `assets/stage1/${n}.png`;
 const total = C.eliminate + 2;
 
 export const CH1_3D_TEXT = {

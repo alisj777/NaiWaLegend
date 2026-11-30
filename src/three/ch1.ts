@@ -18,7 +18,7 @@ import { CH1_3D_TEXT as TX } from '../copy/ch1_3d';
  */
 
 const q = new URLSearchParams(location.search);
-const FIELD_URL = q.get('f') ?? '/models/chapter1_field.glb';
+const FIELD_URL = q.get('f') ?? 'models/chapter1_field.glb';
 /** 场景模型放大到多宽（米） */
 const FIELD_SIZE = 40;
 /** 奶蛋身高（米） */
@@ -80,10 +80,10 @@ const load = (url: string) =>
 
 // 模型还在下载时，先把界面图片、引导页图片、标题字体下好；背景音乐也先准备（第一次点屏幕开始放）
 void preload([...UI_IMAGES, ...TX.intro.pages.flatMap((p) => p.icons.map((i) => i.src))]);
-const bgm = playBgm('/' + BGM.chapter1);
+const bgm = playBgm(BGM.chapter1);
 
-const MODELS = ['brick', 'bottle_empty', 'bottle_milk', 'bottle_tea', 'shovel', 'spring', 'shelter_hut'].map((n) => load(`/models/${n}.glb`));
-const EGG_URL = '/models/egg.glb';
+const MODELS = ['brick', 'bottle_empty', 'bottle_milk', 'bottle_tea', 'shovel', 'spring', 'shelter_hut'].map((n) => load(`models/${n}.glb`));
+const EGG_URL = 'models/egg.glb';
 Promise.all([load(FIELD_URL), ...MODELS, load(EGG_URL)]).then(([field, brick, empty, milk, tea, shovel, spring, hut, eggSrc]) => {
   // 奶蛋模型只下载一次，三个奶蛋各复制一份（喙要单独变形）
   const [egg0, egg1, egg2] = [eggSrc, eggSrc.clone(true), eggSrc.clone(true)];
@@ -210,7 +210,7 @@ Promise.all([load(FIELD_URL), ...MODELS, load(EGG_URL)]).then(([field, brick, em
       .join('<br>');
     const btns = document.createElement('div');
     btns.className = 't3-btns';
-    btns.append(woodButton(R.retry, () => location.reload()), woodButton(R.menu, () => (location.href = '/')));
+    btns.append(woodButton(R.retry, () => location.reload()), woodButton(R.menu, () => (location.href = './')));
     box.append(titleEl(R.title, 34), sub, rows, btns);
     modal.append(box);
     document.body.append(modal);

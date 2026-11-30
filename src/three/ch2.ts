@@ -78,9 +78,9 @@ const load = (url: string) =>
   );
 
 void preload([...UI_IMAGES, ...TX.intro.pages.flatMap((p) => p.icons.map((i) => i.src))]);
-const bgm = playBgm('/' + BGM.doom);
+const bgm = playBgm(BGM.doom);
 
-const URLS = ['chapter1_field', 'froglet', 'froglet_dark', 'chicken_dark', 'egg', 'brick', 'shelter_hut', 'claw', 'rope'].map((n) => `/models/${n}.glb`);
+const URLS = ['chapter1_field', 'froglet', 'froglet_dark', 'chicken_dark', 'egg', 'brick', 'shelter_hut', 'claw', 'rope'].map((n) => `models/${n}.glb`);
 Promise.all(URLS.map(load)).then(([field, froglet, frogletDark, chicken, egg, brick, hut, claw, rope]) => {
   document.getElementById('loading')?.remove();
 
@@ -180,7 +180,7 @@ Promise.all(URLS.map(load)).then(([field, froglet, frogletDark, chicken, egg, br
     eggs.textContent = R.eggs(saved);
     const btns = document.createElement('div');
     btns.className = 't3-btns';
-    btns.append(woodButton(R.retry, () => location.reload()), woodButton(R.menu, () => (location.href = '/')));
+    btns.append(woodButton(R.retry, () => location.reload()), woodButton(R.menu, () => (location.href = './')));
     box.append(titleEl(o.win ? R.win : R.lose, 34), sub, eggs, btns);
     modal.append(box);
     document.body.append(modal);

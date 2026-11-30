@@ -108,9 +108,9 @@ const load = (url: string) =>
   );
 
 // 决斗背景音乐（第四章 3D 版专用；2D 版还是 bgm_sigma）
-const bgm = playBgm('/audio/bgm_ch4_duel.mp3');
+const bgm = playBgm('audio/bgm_ch4_duel.mp3');
 const NAMES = ['sigma', 'sigma_dark', 'arena_stage', 'arena_stands', 'curtain', 'needle'] as const;
-Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
+Promise.all(NAMES.map((n) => load(`models/${n}.glb`))).then(async (all) => {
   document.getElementById('loading')?.remove();
   const G = Object.fromEntries(NAMES.map((n, i) => [n, all[i]])) as Record<(typeof NAMES)[number], GLTF>;
   // 手机显存小：贴图最多 1024，去掉附加贴图（和第三章一样）
@@ -581,7 +581,7 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
     const superMole = side === 'mole' && w === 'good';
     if (youWin) {
       bgm.duck(0.1);
-      playClip(superMole ? '/' + JINGLES.mole2 : '/audio/jingle_ch4_win.mp3', { vol: 0.9 });
+      playClip(superMole ? JINGLES.mole2 : 'audio/jingle_ch4_win.mp3', { vol: 0.9 });
     }
     // 镜头拉到侧面远一点，两个人都看得见（不然赢家倒立大轮转就贴在镜头前，像画面突然放大）
     camMove = { t: 0, dur: 1.4, from: camera.position.clone(), fromLook: look.clone(), to: new THREE.Vector3(2.6, (yGood + yDark) / 2 + 3.0, 6.0), toLook: new THREE.Vector3(0, (yGood + yDark) / 2 + 0.8, 0) };
@@ -613,12 +613,12 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
       );
       btns.append(
         woodButton(R.retry, () => location.reload()),
-        woodButton(R.menu, () => (location.href = '/')),
+        woodButton(R.menu, () => (location.href = './')),
       );
       if (superMole) {
         // 超级串子：卡牌（底部横幅写名字）+「恭喜你解锁隐藏彩蛋！」
         const card = document.createElement('div');
-        Object.assign(card.style, { position: 'relative', height: 'min(240px, 34vh)', aspectRatio: '1 / 2', borderRadius: '8px', boxShadow: '0 4px 16px #0006', background: 'url(/assets/stage4/card_mole_x3.jpg) center / cover' });
+        Object.assign(card.style, { position: 'relative', height: 'min(240px, 34vh)', aspectRatio: '1 / 2', borderRadius: '8px', boxShadow: '0 4px 16px #0006', background: 'url(assets/stage4/card_mole_x3.jpg) center / cover' });
         const name = document.createElement('div');
         Object.assign(name.style, { position: 'absolute', left: '0', right: '0', bottom: '3.5%', textAlign: 'center', fontSize: '15px', fontWeight: 'bold', color: '#8a5a1a' });
         name.textContent = STAGE3_TEXT.achievements.superMoleX3.name;
@@ -653,7 +653,7 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
       music = playClip(url, { vol: 0.55, loop: true, onFail: fallback ? () => setMusic(fallback) : undefined });
     };
     // 结局卡牌那一页换成「不小心输了」（在 show 里）；拯救奶家村先放大结局音乐，很会扭啊放 doom
-    if (!CARD[story.panels[0].id]) setMusic(story === STORY_END_GOOD ? '/audio/sfx_laugh_group.mp3' : '/audio/bgm_doom.mp3');
+    if (!CARD[story.panels[0].id]) setMusic(story === STORY_END_GOOD ? 'audio/sfx_laugh_group.mp3' : 'audio/bgm_doom.mp3');
     const box = document.createElement('div');
     Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: '60', background: '#000', overflow: 'hidden', cursor: 'pointer' });
     // 卡牌页：后面垫一层模糊放大的同一张图，卡牌整张放在上方
@@ -662,7 +662,7 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
     const img = document.createElement('img');
     Object.assign(img.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', opacity: '0', transition: 'opacity .8s, transform 7s linear' });
     const sys = document.createElement('img');
-    sys.src = '/assets/story/system.png';
+    sys.src = 'assets/story/system.png';
     Object.assign(sys.style, { position: 'absolute', left: '4%', bottom: '24%', height: '32%', opacity: '0', transition: 'opacity .5s', pointerEvents: 'none' });
     const panel = document.createElement('div');
     panel.className = 't3-scroll';
@@ -689,7 +689,7 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
       setTimeout(() => {
         if (card) {
           // 卡牌：整张显示在面板上方，轻轻放大一点
-          const src = `/assets/stage4/${card}.jpg`;
+          const src = `assets/stage4/${card}.jpg`;
           img.src = blur.src = src;
           Object.assign(img.style, { inset: 'auto', left: '50%', top: '3%', width: 'auto', height: 'calc(97% - 150px)', maxWidth: '94%', objectFit: 'contain', translate: '-50% 0', borderRadius: '14px', boxShadow: '0 8px 40px #000c' });
           blur.style.opacity = '1';
@@ -697,19 +697,19 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
           img.style.transform = 'scale(1.03)';
         } else {
           Object.assign(img.style, { inset: '0', left: '', top: '', width: '100%', height: '100%', maxWidth: '', objectFit: 'cover', translate: '', borderRadius: '', boxShadow: '' });
-          img.src = `/assets/story/${IMG[pg.id] ?? 'village'}.jpg`;
+          img.src = `assets/story/${IMG[pg.id] ?? 'village'}.jpg`;
           img.style.opacity = '1';
           img.style.transform = 'scale(1.08)';
         }
       }, k ? 350 : 0);
       if (card) {
-        setMusic('/audio/jingle_ending_card.mp3');
-        if (pg.id === 'end_party') setTimeout(() => playClip('/audio/sfx_laugh_group.mp3', { vol: 0.7 }), 800);
+        setMusic('audio/jingle_ending_card.mp3');
+        if (pg.id === 'end_party') setTimeout(() => playClip('audio/sfx_laugh_group.mp3', { vol: 0.7 }), 800);
       }
       sys.style.opacity = pg.id === 'end_reward' ? '1' : '0';
       // 「在暗处盯着你」：换阴森的音乐；「桀桀桀」：笑声
-      if (pg.id === 'end_eyes') setMusic('/audio/bgm_doom.mp3');
-      if (pg.id === 'end_jiejie') playClip('/audio/sfx_jiejie.mp3', { vol: 0.9 });
+      if (pg.id === 'end_eyes') setMusic('audio/bgm_doom.mp3');
+      if (pg.id === 'end_jiejie') playClip('audio/sfx_jiejie.mp3', { vol: 0.9 });
       head.innerHTML = '';
       // 没有标题的页（「暗处的眼睛」）不画标题
       if (pg.title) head.append(titleEl(pg.title, 28));
@@ -734,7 +734,7 @@ Promise.all(NAMES.map((n) => load(`/models/${n}.glb`))).then(async (all) => {
       const btns = document.createElement('div');
       btns.className = 't3-btns';
       Object.assign(btns.style, { display: 'flex', gap: '16px', justifyContent: 'center', marginTop: '10px' });
-      btns.append(woodButton(TX.result.retry, () => location.reload()), woodButton(story.finish, () => (location.href = '/')));
+      btns.append(woodButton(TX.result.retry, () => location.reload()), woodButton(story.finish, () => (location.href = './')));
       panel.append(btns);
     };
     box.onclick = () => {

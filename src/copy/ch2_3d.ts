@@ -6,7 +6,7 @@ import { STAGE1_TEXT } from './stage1';
  * 第二章 3D 版的文案（标题、名字、提示语和 2D 版共用；操作说明换成 3D 的按钮）。改字只改这里。
  * icons 里的图片用 2D 版同一套素材（public/assets/stage1/）。
  */
-const IMG = (n: string) => `/assets/stage1/${n}.png`;
+const IMG = (n: string) => `assets/stage1/${n}.png`;
 const T = STAGE2_TEXT;
 
 export const CH2_3D_TEXT = {

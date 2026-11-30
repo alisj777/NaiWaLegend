@@ -405,7 +405,7 @@ export class Ch3Game {
 
   /** 草丛：几张交叉立着的透明贴图卡片（一丛十几个三角形；原来的草叶模型一丛两万多个，手机会卡） */
   private bushCard() {
-    const tex = new THREE.TextureLoader().load('/textures/bush_card.png');
+    const tex = new THREE.TextureLoader().load('textures/bush_card.png');
     tex.colorSpace = THREE.SRGBColorSpace;
     const w = 1.7;
     const h = 0.85;
@@ -1016,7 +1016,7 @@ export class Ch3Game {
   private voice(f: Fighter, name: string, maxSec = 0) {
     const d = f.root.position.distanceTo(this.player.root.position);
     if (d > 14) return;
-    const url = `/audio/voice/${name}${f.team === 'dark' ? '_dark' : ''}.mp3`;
+    const url = `audio/voice/${name}${f.team === 'dark' ? '_dark' : ''}.mp3`;
     if (f.human) this.onVoice?.();
     try {
       this.actx ??= new AudioContext();

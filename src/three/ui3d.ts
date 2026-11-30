@@ -7,7 +7,7 @@
  */
 
 const CSS = /* css */ `
-@font-face { font-family: "TitleFont"; src: url("/fonts/title.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "TitleFont"; src: url("fonts/title.ttf") format("truetype"); font-display: swap; }
 .t3-ui { position: fixed; z-index: 10; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; user-select: none; -webkit-user-select: none; }
 /* 渐变描边标题：底层一份描边 + 投影，上层一份渐变填充 */
 .t3-title { position: relative; display: inline-block; font-family: "TitleFont", "PingFang SC", sans-serif; line-height: 1.2; isolation: isolate; white-space: nowrap; }
@@ -17,12 +17,12 @@ const CSS = /* css */ `
 .t3-outline { color: #fffaf0; font-weight: bold; text-shadow: 2px 0 #5a3a22, -2px 0 #5a3a22, 0 2px #5a3a22, 0 -2px #5a3a22, 1.5px 1.5px #5a3a22, -1.5px -1.5px #5a3a22, 1.5px -1.5px #5a3a22, -1.5px 1.5px #5a3a22, 0 3px 4px #0006; }
 /* 红色缎带 */
 .t3-tag { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 46px; box-sizing: border-box;
-  border: 0 solid transparent; border-image: url("/assets/ui/name_tag.png") 0 118 fill / 0 42px;
+  border: 0 solid transparent; border-image: url("assets/ui/name_tag.png") 0 118 fill / 0 42px;
   font-family: "TitleFont", sans-serif; font-size: 17px; color: #fff; text-shadow: 2px 0 #8a2a1a, -2px 0 #8a2a1a, 0 2px #8a2a1a, 0 -2px #8a2a1a; white-space: nowrap; }
 /* 卷轴面板 */
-.t3-scroll { box-sizing: border-box; border: 0 solid transparent; border-image: url("/assets/ui/scroll_wide.png") 56 72 fill / 28px 36px; color: #5a3a22; }
+.t3-scroll { box-sizing: border-box; border: 0 solid transparent; border-image: url("assets/ui/scroll_wide.png") 56 72 fill / 28px 36px; color: #5a3a22; }
 /* 木质按钮 */
-.t3-wood { box-sizing: border-box; min-width: 150px; height: 58px; padding: 0 48px 6px; border: 0 solid transparent; border-image: url("/assets/ui/button.png") 56 90 72 fill / 28px 45px 36px;
+.t3-wood { box-sizing: border-box; min-width: 150px; height: 58px; padding: 0 48px 6px; border: 0 solid transparent; border-image: url("assets/ui/button.png") 56 90 72 fill / 28px 45px 36px;
   background: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   font: bold 18px "PingFang SC", sans-serif; color: #fff; text-shadow: 2px 0 #5a3a22, -2px 0 #5a3a22, 0 2px #5a3a22, 0 -2px #5a3a22, 2px 2px #5a3a22, -2px -2px #5a3a22; }
 .t3-wood > span { white-space: nowrap; }
@@ -88,7 +88,7 @@ const el = (tag: string, cls: string, html = '') => {
 };
 
 /** 界面固定用到的图片：卷轴、木质按钮、引导角色 */
-export const UI_IMAGES = ['/assets/ui/scroll_wide.png', '/assets/ui/button.png', '/assets/story/system.png'];
+export const UI_IMAGES = ['assets/ui/scroll_wide.png', 'assets/ui/button.png', 'assets/story/system.png'];
 
 const loaded = new Map<string, Promise<void>>();
 /** 预先下载图片（和标题字体），全部好了再显示，图片不会比文字晚出来 */
@@ -226,7 +226,7 @@ export function introDialog(pages: IntroPage[], words: { prev: string; next: str
     const scroll = el('div', 't3-scroll');
     modal.append(scroll);
     const guide = document.createElement('img');
-    guide.src = '/assets/story/system.png';
+    guide.src = 'assets/story/system.png';
     guide.className = 't3-guide';
     Object.assign(guide.style, { left: 'calc(50% - min(380px, 43vw) - 150px)', top: 'calc(50% - 150px)', opacity: '0', transform: 'translateX(-200px)' });
     document.body.append(modal, guide);
