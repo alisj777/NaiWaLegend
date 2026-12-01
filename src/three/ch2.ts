@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { saveLevel } from '../progress';
 import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildNightSky } from './nightSky';
@@ -181,6 +182,11 @@ Promise.all(URLS.map(load)).then(([field, froglet, frogletDark, chicken, egg, br
     const btns = document.createElement('div');
     btns.className = 't3-btns';
     btns.append(woodButton(R.retry, () => location.reload()), woodButton(R.menu, () => (location.href = './')));
+    // 过关：首页解锁第三章
+    if (o.win) {
+      saveLevel(3);
+      btns.append(woodButton('进入第三章', () => (location.href = 'ch3.html')));
+    }
     box.append(titleEl(o.win ? R.win : R.lose, 34), sub, eggs, btns);
     modal.append(box);
     document.body.append(modal);

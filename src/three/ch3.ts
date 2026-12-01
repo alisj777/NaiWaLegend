@@ -11,7 +11,7 @@ import { UI_IMAGES, eventLine, hudTitle, introDialog, preload, roundButton, stat
 import { playBgm } from './bgm3d';
 import { playClip, sfx } from './fx';
 import { BGM, JINGLES } from '../assets';
-import { saveCh3Result, unlockAchievement } from '../progress';
+import { saveCh3Result, saveLevel, unlockAchievement } from '../progress';
 import { STAGE3_TEXT } from '../copy/stage3';
 
 /**
@@ -387,6 +387,7 @@ Promise.all([...RIG_URLS, ...PROP_NAMES.map((n) => `models/${n}.glb`)].map(load)
     // 超能串子（隐藏彩蛋）：你黑化到暗派，一下都没伤到奶家队，奶家队赢了 → 第四章继续当串子
     if (win || r.mole) {
       saveCh3Result(r.mole ? 'mole' : P0.team === 'good' ? 'good' : 'dark');
+      saveLevel(4); // 首页解锁第四章
       btns.append(woodButton('进入第四章', () => (location.href = 'ch4.html')));
     }
     // 成就：奶家队赢 → 成长为西格玛奶蛙；暗派赢、你在暗派 → 自我折磨；超能串子

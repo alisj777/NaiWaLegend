@@ -252,8 +252,9 @@ const ART: Record<StoryPanelId, PanelArt> = {
  * ch2 = 第二章开头（奶家学院 → 天雷降临 → 阴暗病毒 → 苟住），播完进第二关。逐字打出，点击继续。
  */
 const CHAPTERS = {
-  intro: { panels: STORY.panels.map((p) => ({ ...p, ...ART[p.id] })), finish: STORY.finish, next: 'Stage1' },
-  ch2: { panels: STORY_CH2.panels.map((p) => ({ ...p, ...ART[p.id] })), finish: STORY_CH2.finish, next: 'Stage2' },
+  // 序章、第二章开头的剧情播完进 3D 版的关卡页面（ch1.html / ch2.html，玩法引导是 3D 版自己的）
+  intro: { panels: STORY.panels.map((p) => ({ ...p, ...ART[p.id] })), finish: STORY.finish, next: 'ch1.html' },
+  ch2: { panels: STORY_CH2.panels.map((p) => ({ ...p, ...ART[p.id] })), finish: STORY_CH2.finish, next: 'ch2.html' },
   end_good: { panels: STORY_END_GOOD.panels.map((p) => ({ ...p, ...ART[p.id] })), finish: STORY_END_GOOD.finish, next: 'Menu' },
   end_dark: { panels: STORY_END_DARK.panels.map((p) => ({ ...p, ...ART[p.id] })), finish: STORY_END_DARK.finish, next: 'Menu' },
 };
@@ -539,6 +540,9 @@ export class StoryScene extends Phaser.Scene {
     this.typing?.remove();
     this.slideTimer?.remove();
     this.sfx?.stop();
-    this.scene.start(CHAPTERS[this.chapter].next);
+    const next: string = CHAPTERS[this.chapter].next;
+    // 以 .html 结尾的是 3D 版的关卡页面：直接跳过去
+    if (next.endsWith('.html')) location.href = next;
+    else this.scene.start(next);
   }
 }

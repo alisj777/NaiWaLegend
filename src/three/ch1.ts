@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { saveLevel } from '../progress';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildNightSky } from './nightSky';
@@ -211,6 +212,11 @@ Promise.all([load(FIELD_URL), ...MODELS, load(EGG_URL)]).then(([field, brick, em
     const btns = document.createElement('div');
     btns.className = 't3-btns';
     btns.append(woodButton(R.retry, () => location.reload()), woodButton(R.menu, () => (location.href = './')));
+    // 晋级：首页解锁第二关；「进入第二关」先放第二章开头的剧情
+    if (passed) {
+      saveLevel(2);
+      btns.append(woodButton('进入第二关', () => (location.href = 'index.html?story=ch2')));
+    }
     box.append(titleEl(R.title, 34), sub, rows, btns);
     modal.append(box);
     document.body.append(modal);

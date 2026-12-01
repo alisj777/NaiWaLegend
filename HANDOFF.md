@@ -151,6 +151,14 @@
     - 第四章里串子让奶家军赢时，结算页一定会显示超级串子卡牌并播放 mole2；以前只在第一次解锁时播放，而且不显示卡牌。
     - 测试参数：`ch4.html?side=mole&intro=0&t=2&win=good`。
 
+16. **网页版统一入口**（已推到 main）：
+    - 首页（2D 菜单）的四个关卡按钮都改成跳到 3D 页面：「开始冒险」→ 序章剧情 → ch1.html；「第二关」→ 第二章剧情 → ch2.html；第三章 → ch3.html；第四章 → ch4.html。
+    - StoryScene 的 next 以 .html 结尾时用 location.href 跳转。BootScene 支持 `index.html?story=ch2`，直接放第二章剧情。
+    - 3D 过关后解锁下一关：ch1 晋级执行 saveLevel(2)，并显示「进入第二关」（先放剧情）；ch2 赢了执行 saveLevel(3)，显示「进入第三章」；ch3 赢了或超能串子执行 saveLevel(4)。
+    - vite.config.ts 是多页面构建（index + ch1～ch4）；3D 代码里的资源路径都是相对路径，GitHub Pages 子路径下能加载。
+    - 2D 关卡代码（Stage1～4Scene）还在仓库里，只是菜单不再进入。2D 完整版在 `2d-version` 分支。
+    - 无头 Chrome 打开 2D 首页会一直停在「加载中 100%」，2D 版本来就这样，是无头模式的问题，不影响真浏览器。
+
 ## 待办
 - 大结局（拯救奶家村）音乐：用户定了用「多人大笑」（sfx_laugh_group.mp3，循环播放），到「眼睛」那一页换成 doom。不再需要 bgm_ending_win。
 - 和用户讨论「暗派输了」的结局。

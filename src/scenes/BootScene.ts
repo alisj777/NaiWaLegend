@@ -54,6 +54,8 @@ export class BootScene extends Phaser.Scene {
       }
     }
     // 等标题字体就绪再进首页：Phaser 的文字创建时就画好了，字体晚到不会自动重画
-    platform.waitFont('TitleFont', 3000).then(() => this.time.delayedCall(150, () => this.scene.start('Menu')));
+    // ?story=ch2：3D 第一关过关后点「进入第二关」，先放第二章开头的剧情（播完进 ch2.html）
+    const story = new URLSearchParams(location.search).get('story');
+    platform.waitFont('TitleFont', 3000).then(() => this.time.delayedCall(150, () => (story === 'ch2' ? this.scene.start('Story', { chapter: 'ch2' }) : this.scene.start('Menu'))));
   }
 }
