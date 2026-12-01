@@ -275,6 +275,11 @@ function noise(dur: number, vol: number) {
   s.start();
 }
 
+// iPhone：声明是「放音乐」，静音开关打开时网页声音也不被静音（3D 页面都会加载这个文件）
+{
+  const nav = navigator as Navigator & { audioSession?: { type: string } };
+  if (nav.audioSession) nav.audioSession.type = 'playback';
+}
 // 第一次点屏幕时把音效的声音通道打开（iPhone 要求必须在点屏幕的那一刻打开，之后才能随时放声音）
 for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(ev, () => void audio().resume(), { passive: true });
 

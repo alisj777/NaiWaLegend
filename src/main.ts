@@ -42,3 +42,16 @@ const game = new Phaser.Game({
   scene: [BootScene, MenuScene, StoryScene, Stage1Scene, Stage2Scene, Stage3Scene, Stage4Scene, BattleScene, DuelScene, ResultScene],
 });
 fitGameToScreen(game);
+
+// ───── iPhone 上的声音 ─────
+// 1. 告诉 Safari 这是「放音乐」：不然手机侧面的静音开关打开时，网页里的声音（Web Audio）全都被静音
+// 2. 每次点屏幕 / 切回前台都检查一遍声音通道：没打开就打开（游戏引擎自己只在第一次碰屏幕时试一次，
+//    iPhone 上那一次有时打不开；锁屏、切到别的应用回来后通道也会被挂起）
+const nav = navigator as Navigator & { audioSession?: { type: string } };
+if (nav.audioSession) nav.audioSession.type = 'playback';
+const unlockAudio = () => {
+  const ctx = (game.sound as Phaser.Sound.WebAudioSoundManager).context;
+  if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => undefined);
+};
+for (const ev of ['touchend', 'click', 'pointerup', 'keydown']) addEventListener(ev, unlockAudio, { passive: true });
+document.addEventListener('visibilitychange', () => !document.hidden && unlockAudio());

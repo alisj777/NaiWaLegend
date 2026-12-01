@@ -10,6 +10,9 @@ const VOLUME = 0.45;
  * 所以音量用 Web Audio 的增益节点来控制：淡入、压低、恢复在 iPhone 上也有效。
  */
 export function playBgm(url: string) {
+  // iPhone：声明是「放音乐」，静音开关打开时也有声音
+  const nav = navigator as Navigator & { audioSession?: { type: string } };
+  if (nav.audioSession) nav.audioSession.type = 'playback';
   const a = new Audio(url);
   a.loop = true;
   a.crossOrigin = 'anonymous';
